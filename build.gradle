@@ -88,14 +88,18 @@ repositories {
     maven {
         url = 'https://modmaven.dev'
     }
+    maven {
+        name = 'JitPack'
+        url = 'https://jitpack.io'
+    }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    implementation(fg.deobf("eu.tauridev:jsg-core-${minecraft_version}:${core_version}:") { transitive = false })
+    implementation(fg.deobf("com.github.Tau-ri-Dev:Mod-JSGCore-public:${minecraft_version}-${core_version}"))
 
-    implementation(fg.deobf("eu.tauridev:jsg-${minecraft_version}:${jsg_version}:") { transitive = false })
+    implementation(fg.deobf("com.github.Tau-ri-Dev:Mod-JSG:${minecraft_version}-${jsg_version}"))
 
     //JEI
     compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
