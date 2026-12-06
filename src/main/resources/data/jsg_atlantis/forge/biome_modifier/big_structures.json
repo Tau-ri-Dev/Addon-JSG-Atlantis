@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": {
+    "type": "forge:any"
+  },
+  "features": "jsg_atlantis:big_structure",
+  "step": "top_layer_modification"
+}

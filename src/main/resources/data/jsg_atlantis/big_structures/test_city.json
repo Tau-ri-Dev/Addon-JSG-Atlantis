@@ -1,0 +1,20 @@
+{
+  "template": "jsg_atlantis:big/test_city",
+  "terrain_adaptation": "beard_box",
+  "jigsaw_max_depth": 4,
+  "jigsaw_max_distance": 48,
+  "worldgen": {
+    "dimensions": [
+      "minecraft:overworld"
+    ],
+    "biomes": [
+      "#minecraft:is_overworld"
+    ],
+    "spacing": 48,
+    "separation": 28,
+    "salt": 1946217371,
+    "y_placement": "surface",
+    "y_offset": 0,
+    "random_rotation": true
+  }
+}

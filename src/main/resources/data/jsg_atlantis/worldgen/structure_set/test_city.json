@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "jsg_atlantis:test_city",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 28,
+    "salt": 1946217371
+  }
+}

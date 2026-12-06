@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.tauri.jsgatlantis.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "jsg_atlantis.refmap.json",
+  "mixins": [
+    "BeardifierAccessor",
+    "BeardifierMixin",
+    "StructureManagerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

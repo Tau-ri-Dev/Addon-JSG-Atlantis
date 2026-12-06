@@ -1,0 +1,13 @@
+{
+  "block.jsg_atlantis.big_structure_block": "Big Structure Block",
+  "gui.jsg_bigstructure.title": "Big Structure Block",
+  "gui.jsg_bigstructure.name": "Structure name (namespace:path)",
+  "gui.jsg_bigstructure.offset": "Relative position (X Y Z)",
+  "gui.jsg_bigstructure.size": "Structure size (X Y Z)",
+  "gui.jsg_bigstructure.piece_size": "Piece size (X Y Z)",
+  "gui.jsg_bigstructure.piece_count": "= %s piece files",
+  "gui.jsg_bigstructure.include_entities": "Entities",
+  "gui.jsg_bigstructure.show_box": "Show box",
+  "gui.jsg_bigstructure.save": "Save",
+  "gui.jsg_bigstructure.load": "Load"
+}
