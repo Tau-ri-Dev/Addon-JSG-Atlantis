@@ -23,16 +23,12 @@ public abstract class LightBlock extends JSGBlock {
 
     public LightBlock(Properties properties) {
         super(properties);
+        registerDefaultState(defaultBlockState().setValue(LIT, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(LIT);
-    }
-
-    @Override
-    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, @Nullable Direction direction) {
-        return true;
     }
 
     @Override

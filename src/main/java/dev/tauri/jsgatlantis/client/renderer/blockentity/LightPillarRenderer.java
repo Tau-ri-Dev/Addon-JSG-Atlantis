@@ -19,7 +19,7 @@ public class LightPillarRenderer implements BlockEntityRenderer<LightPillarBE> {
     public void render(LightPillarBE be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int light, int overlay) {
         var lit = be.isLit();
         poseStack.pushPose();
-        poseStack.translate(0.5, 0.5, 0.5);
+        poseStack.translate(0.5, 0, 0.5);
         AtlantisModels.CIRCULAR_LIGHT_PILLAR_BASE.bindTexture().render(poseStack, bufferSource, light, overlay);
         if (lit)
             AtlantisModels.CIRCULAR_LIGHT_PILLAR_LIGHTS_ON.bindTexture().render(poseStack, bufferSource, light, overlay, true);

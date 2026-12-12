@@ -28,7 +28,7 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
     public static final IntegerProperty ROTATION = JSGProperties.ROTATION_PROPERTY;
 
     public LightPillarBlock() {
-        super(Properties.of());
+        super(Properties.of().noOcclusion());
     }
 
 
