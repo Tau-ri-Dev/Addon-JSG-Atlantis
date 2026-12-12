@@ -1,5 +1,7 @@
 package dev.tauri.jsgatlantis;
 
+import dev.tauri.jsgatlantis.client.ClientConstants;
+import dev.tauri.jsgatlantis.common.registry.AtlantisRegistriesInit;
 import dev.tauri.jsgcore.JSGAddon;
 import dev.tauri.jsgcore.JSGAddons;
 import dev.tauri.jsgcore.LoggerWrapper;
@@ -32,6 +34,11 @@ public class JSGAtlantis implements JSGAddon {
         JSGAtlantis.logger.info("Loading {} version {}", JSGAtlantis.MOD_NAME, JSGAtlantis.MOD_VERSION);
 
         var eventBus = context.getModEventBus();
+
+        ClientConstants.init();
+
+        AtlantisRegistriesInit.init();
+        AtlantisRegistriesInit.register(eventBus);
 
         MinecraftForge.EVENT_BUS.register(this);
 
