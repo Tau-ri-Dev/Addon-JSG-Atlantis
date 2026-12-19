@@ -11,7 +11,9 @@ import java.util.List;
 
 public class AtlantisBlockEntities {
     public static final RegistryObjectWrapper<BlockEntityType<LightPillarBE>> LIGHT_PILLAR = JSGAtlantis.REGISTRY_HELPER.be().register("light_pillar", RegistryHelper.beSupplier(LightPillarBE::new, List.of(
-            AtlantisBlocks.CIRCULAR_PILLAR
+            AtlantisBlocks.CIRCULAR_PILLAR_FULL,
+            AtlantisBlocks.CIRCULAR_PILLAR_2_SEGMENTS,
+            AtlantisBlocks.CIRCULAR_PILLAR_3_SEGMENTS
     )));
 
     public static void init() {

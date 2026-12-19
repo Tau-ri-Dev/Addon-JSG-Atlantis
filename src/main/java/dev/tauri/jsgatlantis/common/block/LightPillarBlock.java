@@ -28,8 +28,6 @@ import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
-import java.util.function.BiPredicate;
-import java.util.function.Function;
 import java.util.function.Supplier;
 
 @ParametersAreNonnullByDefault
@@ -40,9 +38,8 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
 
     public LightPillarBlock() {
         super(Properties.of().noOcclusion());
-        registerDefaultState(defaultBlockState().setValue(JSGProperties.ROTATION_PROPERTY, 0));
+        registerDefaultState(defaultBlockState().setValue(ROTATION, 0));
     }
-
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -53,7 +50,7 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
     @Override
     @ParametersAreNonnullByDefault
     public BlockState rotate(BlockState blockState, Rotation rotation) {
-        return blockState.setValue(JSGProperties.ROTATION_PROPERTY, BlockPosHelper.rotateDHDDir(blockState.getValue(JSGProperties.ROTATION_PROPERTY), rotation));
+        return blockState.setValue(ROTATION, BlockPosHelper.rotateDHDDir(blockState.getValue(ROTATION), rotation));
     }
 
     @Nullable
@@ -65,7 +62,7 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
         var player = ctx.getPlayer();
         if (player != null) {
             int facing = MathHelper.floor((double) (player.getYHeadRot() * 16.0F / 360.0F) + 0.5D) & 0x0F;
-            state = state.setValue(JSGProperties.ROTATION_PROPERTY, facing);
+            state = state.setValue(ROTATION, facing);
         }
         return state.setValue(BlockStateProperties.WATERLOGGED, level.getFluidState(pos).getType() == Fluids.WATER);
     }
@@ -90,20 +87,12 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
         return new LightPillarBE(pPos, pState);
     }
 
-    public List<LightSegment> getLightSegments() {
-        return List.of(
-                new LightSegment(
-                        (isLit) -> isLit ? AtlantisModels.CIRCULAR_LIGHT_PILLAR_ALL_LIGHTS_ON : AtlantisModels.CIRCULAR_LIGHT_PILLAR_ALL_LIGHTS_OFF,
-                        (blockState, isLit) -> isLit
-                )
-        );
-    }
-
+    /**
+     *
+     * @param state the current block state of the block
+     * @return list of all base pillar models
+     */
     public List<AtlantisModels> getPillarBase(BlockState state) {
         return List.of(AtlantisModels.CIRCULAR_LIGHT_PILLAR_BASE);
-    }
-
-    public record LightSegment(Function<Boolean, AtlantisModels> modelSupplier,
-                               BiPredicate<BlockState, Boolean> litUpPredicate) {
     }
 }

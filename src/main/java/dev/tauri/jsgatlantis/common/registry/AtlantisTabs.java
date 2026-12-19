@@ -12,7 +12,9 @@ public class AtlantisTabs {
     @SubscribeEvent
     public static void buildTabContents(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
-            event.accept(AtlantisBlocks.CIRCULAR_PILLAR);
+            event.accept(AtlantisBlocks.CIRCULAR_PILLAR_FULL);
+            event.accept(AtlantisBlocks.CIRCULAR_PILLAR_2_SEGMENTS);
+            event.accept(AtlantisBlocks.CIRCULAR_PILLAR_3_SEGMENTS);
         }
     }
 
