@@ -16,5 +16,7 @@ public class AtlantisDataGenerators {
 
         generator.addProvider(event.includeClient(), new AtlantisBlockStateProvider(output, exFileHelper));
         generator.addProvider(event.includeClient(), new AtlantisItemModelProvider(output, exFileHelper));
+
+        generator.addProvider(event.includeClient(), new AtlantisLanguageProvider(output, "en_us"));
     }
 }
