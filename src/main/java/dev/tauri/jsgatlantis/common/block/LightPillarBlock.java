@@ -2,10 +2,13 @@ package dev.tauri.jsgatlantis.common.block;
 
 import dev.tauri.jsgatlantis.client.AtlantisModels;
 import dev.tauri.jsgatlantis.common.blockentity.LightPillarBE;
+import dev.tauri.jsgatlantis.common.item.LightPillarItem;
 import dev.tauri.jsgcore.common.block.ITickableBEBlock;
+import dev.tauri.jsgcore.common.block.util.IItemBlock;
 import dev.tauri.jsgcore.common.blockstate.JSGProperties;
 import dev.tauri.jsgcore.common.helper.BlockPosHelper;
 import dev.tauri.jsgcore.common.item.ITabbedItem;
+import dev.tauri.jsgcore.common.item.JSGBlockItem;
 import dev.tauri.jsgcore.common.registry.CoreTabs;
 import dev.tauri.jsgcore.common.registry.helper.RegistryObjectWrapper;
 import dev.tauri.jsgcore.common.util.math.MathHelper;
@@ -13,6 +16,7 @@ import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -33,7 +37,7 @@ import java.util.function.Supplier;
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 @SuppressWarnings("deprecation")
-public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem, ITickableBEBlock {
+public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem, ITickableBEBlock, IItemBlock {
     public static final IntegerProperty ROTATION = JSGProperties.ROTATION_PROPERTY;
 
     public LightPillarBlock() {
@@ -85,6 +89,11 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {
         return new LightPillarBE(pPos, pState);
+    }
+
+    @Override
+    public JSGBlockItem getItemBlock() {
+        return new LightPillarItem(this, new Item.Properties(), this.getTabs());
     }
 
     /**
