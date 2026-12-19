@@ -18,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -28,6 +29,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -55,6 +59,16 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
     @ParametersAreNonnullByDefault
     public BlockState rotate(BlockState blockState, Rotation rotation) {
         return blockState.setValue(ROTATION, BlockPosHelper.rotateDHDDir(blockState.getValue(ROTATION), rotation));
+    }
+
+    @Override
+    public VoxelShape getBlockSupportShape(BlockState pState, BlockGetter world, BlockPos pPos) {
+        return getCollisionShape(pState, world, pPos, CollisionContext.empty());
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+        return Shapes.box(0.2, 0, 0.2, 0.8, 1, 0.8);
     }
 
     @Nullable
