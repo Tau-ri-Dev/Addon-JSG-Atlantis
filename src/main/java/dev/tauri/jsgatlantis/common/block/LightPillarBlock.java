@@ -5,6 +5,7 @@ import dev.tauri.jsgcore.common.block.ITickableBEBlock;
 import dev.tauri.jsgcore.common.blockstate.JSGProperties;
 import dev.tauri.jsgcore.common.helper.BlockPosHelper;
 import dev.tauri.jsgcore.common.item.ITabbedItem;
+import dev.tauri.jsgcore.common.registry.CoreTabs;
 import dev.tauri.jsgcore.common.registry.helper.RegistryObjectWrapper;
 import dev.tauri.jsgcore.common.util.math.MathHelper;
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -68,7 +69,7 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
 
     @Override
     public @Nullable Supplier<RegistryObjectWrapper<CreativeModeTab>> getTab() {
-        return null; // TODO: Implement custom tab?
+        return () -> CoreTabs.TAB_BUILDING_BLOCKS;
     }
 
     @Override
