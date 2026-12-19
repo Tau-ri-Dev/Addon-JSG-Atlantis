@@ -96,6 +96,11 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
         return new LightPillarItem(this, new Item.Properties(), this.getTabs());
     }
 
+    @Override
+    public boolean isSameLight(BlockState state) {
+        return state.getBlock() instanceof LightPillarBlock;
+    }
+
     /**
      *
      * @param state the current block state of the block
