@@ -1,5 +1,6 @@
 package dev.tauri.jsgatlantis.common.block;
 
+import dev.tauri.jsgatlantis.client.AtlantisModels;
 import dev.tauri.jsgatlantis.common.blockentity.LightPillarBE;
 import dev.tauri.jsgcore.common.block.ITickableBEBlock;
 import dev.tauri.jsgcore.common.blockstate.JSGProperties;
@@ -27,6 +28,8 @@ import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
+import java.util.function.BiPredicate;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 @ParametersAreNonnullByDefault
@@ -85,5 +88,22 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {
         return new LightPillarBE(pPos, pState);
+    }
+
+    public List<LightSegment> getLightSegments() {
+        return List.of(
+                new LightSegment(
+                        (isLit) -> isLit ? AtlantisModels.CIRCULAR_LIGHT_PILLAR_ALL_LIGHTS_ON : AtlantisModels.CIRCULAR_LIGHT_PILLAR_ALL_LIGHTS_OFF,
+                        (blockState, isLit) -> isLit
+                )
+        );
+    }
+
+    public List<AtlantisModels> getPillarBase(BlockState state) {
+        return List.of(AtlantisModels.CIRCULAR_LIGHT_PILLAR_BASE);
+    }
+
+    public record LightSegment(Function<Boolean, AtlantisModels> modelSupplier,
+                               BiPredicate<BlockState, Boolean> litUpPredicate) {
     }
 }

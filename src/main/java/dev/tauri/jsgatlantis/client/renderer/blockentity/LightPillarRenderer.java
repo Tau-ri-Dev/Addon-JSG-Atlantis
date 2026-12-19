@@ -2,7 +2,7 @@ package dev.tauri.jsgatlantis.client.renderer.blockentity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import dev.tauri.jsgatlantis.client.AtlantisModels;
+import dev.tauri.jsgatlantis.common.block.LightPillarBlock;
 import dev.tauri.jsgatlantis.common.blockentity.LightPillarBE;
 import dev.tauri.jsgcore.common.blockstate.JSGProperties;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -21,15 +21,28 @@ public class LightPillarRenderer implements BlockEntityRenderer<LightPillarBE> {
         var lit = be.isLit();
         var level = be.getLevel();
         if (level == null) return;
+        var blockState = level.getBlockState(be.getBlockPos());
+        if (!(blockState.getBlock() instanceof LightPillarBlock lightPillarBlock)) return;
+        var lightSegments = lightPillarBlock.getLightSegments();
+        var baseModels = lightPillarBlock.getPillarBase(blockState);
+
         var rotation = level.getBlockState(be.getBlockPos()).getOptionalValue(JSGProperties.ROTATION_PROPERTY).orElse(0) * -22.5f;
         poseStack.pushPose();
         poseStack.translate(0.5, 0, 0.5);
+
         poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
-        AtlantisModels.CIRCULAR_LIGHT_PILLAR_BASE.bindTexture().render(poseStack, bufferSource, light, overlay);
-        if (lit)
-            AtlantisModels.CIRCULAR_LIGHT_PILLAR_LIGHTS_ON.bindTexture().render(poseStack, bufferSource, light, overlay, true);
-        else
-            AtlantisModels.CIRCULAR_LIGHT_PILLAR_LIGHTS_OFF.bindTexture().render(poseStack, bufferSource, light, overlay);
+        baseModels.forEach(base -> base.bindTexture().render(poseStack, bufferSource, light, overlay));
+        for (int i = 0; i < 4; i++) {
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.YP.rotationDegrees(90 * i));
+            lightSegments.forEach(segment -> {
+                var isLit = segment.litUpPredicate().test(blockState, lit);
+                var model = segment.modelSupplier().apply(isLit);
+                model.bindTexture().render(poseStack, bufferSource, light, overlay, isLit);
+            });
+            poseStack.popPose();
+        }
+
         poseStack.popPose();
     }
 }
