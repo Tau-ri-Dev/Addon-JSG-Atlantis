@@ -42,7 +42,7 @@ public class LightPillarRenderer implements BlockEntityRenderer<LightPillarBE> {
         for (var dir : Direction.values()) {
             if (dir.getAxis() == Direction.Axis.Y) continue;
             poseStack.pushPose();
-            poseStack.mulPose(Axis.YN.rotationDegrees(90 * dir.get2DDataValue()));
+            poseStack.mulPose(Axis.YN.rotationDegrees(SegmentsLightPillarBlock.getSideAngle(dir)));
             segmentsLightPillarBlock.getLightSegments(dir).forEach(segment -> {
                 var isLit = segment.litUpPredicate().test(be.getSidePattern(dir), lit);
                 var model = segment.modelSupplier().apply(isLit);
