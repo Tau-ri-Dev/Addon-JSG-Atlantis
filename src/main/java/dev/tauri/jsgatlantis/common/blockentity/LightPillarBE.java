@@ -27,11 +27,14 @@ public class LightPillarBE extends LightBE {
     }
 
     public int getSidePattern(Direction side) {
-        return sidePatterns[side.get2DDataValue()];
+        var index = side.get2DDataValue();
+        if (index < 0) return 0;
+        return sidePatterns[index];
     }
 
     public void cycleSidePattern(Direction side, int segmentCount) {
         var index = side.get2DDataValue();
+        if (index < 0) return;
         sidePatterns[index] = (sidePatterns[index] + 1) & ((1 << segmentCount) - 1);
         sync();
     }
@@ -55,6 +58,11 @@ public class LightPillarBE extends LightBE {
         var saved = tag.getIntArray("lightsSidePatterns");
         if (saved.length == sidePatterns.length)
             System.arraycopy(saved, 0, sidePatterns, 0, saved.length);
+
+        // the client gets the patterns changed by a wrench here and has to update its own light
+        var level = getLevel();
+        if (level != null && level.isClientSide)
+            level.getChunkSource().getLightEngine().checkBlock(getBlockPos());
     }
 
     @Override

@@ -27,13 +27,15 @@ public abstract class LightBlock extends JSGBlock implements SimpleWaterloggedBl
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     public LightBlock(Properties properties) {
-        super(properties
-                .isRedstoneConductor((BlockState state, BlockGetter getter, BlockPos pos) -> true)
-                .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0)
-        );
+        super(properties.isRedstoneConductor((BlockState state, BlockGetter getter, BlockPos pos) -> true));
         registerDefaultState(defaultBlockState()
                 .setValue(LIT, false)
                 .setValue(BlockStateProperties.WATERLOGGED, false));
+    }
+
+    @Override
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+        return state.getOptionalValue(LIT).orElse(false) ? 15 : 0;
     }
 
     @Override
