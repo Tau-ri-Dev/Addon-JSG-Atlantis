@@ -5,9 +5,11 @@ import dev.tauri.jsgatlantis.common.blockentity.LightPillarBE;
 import dev.tauri.jsgcore.common.block.util.WrenchRotatable;
 import dev.tauri.jsgcore.common.blockstate.JSGProperties;
 import net.minecraft.MethodsReturnNonnullByDefault;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -18,6 +20,21 @@ import java.util.function.Function;
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public abstract class SegmentsLightPillarBlock extends LightPillarBlock implements WrenchRotatable {
+    @Override
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+        // getExistingBlockEntity, because the light engine must not create block entities
+        var be = level.getExistingBlockEntity(pos);
+        if (be instanceof LightPillarBE lightPillarBE) {
+            for (var dir : Direction.values()) {
+                var pattern = lightPillarBE.getSidePattern(dir);
+                if (pattern != 0)
+                    return super.getLightEmission(state, level, pos);
+            }
+            return 0;
+        }
+        return super.getLightEmission(state, level, pos);
+    }
+
     public abstract int getSegmentCount();
 
     @Override
@@ -26,8 +43,10 @@ public abstract class SegmentsLightPillarBlock extends LightPillarBlock implemen
         var pos = useOnContext.getClickedPos();
         var face = useOnContext.getClickedFace();
         if (face.getAxis() == Direction.Axis.Y) return;
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof LightPillarBE pillar)
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof LightPillarBE pillar) {
             pillar.cycleSidePattern(getClickedSide(blockState, useOnContext), getSegmentCount());
+            level.getChunkSource().getLightEngine().checkBlock(pos);
+        }
     }
 
     /*
