@@ -3,6 +3,7 @@ package dev.tauri.jsgatlantis.common.block;
 import dev.tauri.jsgatlantis.client.AtlantisModels;
 import dev.tauri.jsgatlantis.common.blockentity.LightPillarBE;
 import dev.tauri.jsgatlantis.common.item.LightPillarItem;
+import dev.tauri.jsgatlantis.common.util.CachedSupplier;
 import dev.tauri.jsgcore.common.block.ITickableBEBlock;
 import dev.tauri.jsgcore.common.block.util.IItemBlock;
 import dev.tauri.jsgcore.common.blockstate.JSGProperties;
@@ -43,6 +44,7 @@ import java.util.function.Supplier;
 @SuppressWarnings("deprecation")
 public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem, ITickableBEBlock, IItemBlock {
     public static final IntegerProperty ROTATION = JSGProperties.ROTATION_PROPERTY;
+    public static final CachedSupplier<List<AtlantisModels>> BASE_MODELS = new CachedSupplier<>(() -> List.of(AtlantisModels.CIRCULAR_LIGHT_PILLAR_BASE));
 
     public LightPillarBlock() {
         super(Properties.of().noOcclusion());
@@ -121,6 +123,6 @@ public class LightPillarBlock extends ExtendedLightBlock implements ITabbedItem,
      * @return list of all base pillar models
      */
     public List<AtlantisModels> getPillarBase(BlockState state) {
-        return List.of(AtlantisModels.CIRCULAR_LIGHT_PILLAR_BASE);
+        return BASE_MODELS.get();
     }
 }
