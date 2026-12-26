@@ -29,7 +29,7 @@ public class LightPillarItemBEWLR extends AbstractItemBEWLR {
         if(itemDisplayContext == ItemDisplayContext.GROUND){
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
-        LightPillarRenderer.render(poseStack, multiBufferSource, light, overlay, blockState, false, dir -> 0);
+        LightPillarRenderer.renderStripByStrip(poseStack, multiBufferSource, light, overlay, blockState, false, dir -> 0);
         poseStack.popPose();
     }
 
